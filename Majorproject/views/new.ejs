@@ -1,0 +1,70 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+  <div class="row">
+    <div class="col-8 offset-3">
+      <h2>Create New Listing</h2>
+
+      <form method="post" action="/listings" novalidate class="needs-validation">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" id="title" name="listing[title]" placeholder="Enter title" class="form-control" required>
+          <div class="invalid-feedback">Enter title</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <input type="text" id="description" name="listing[description]" placeholder="Describe" class="form-control" required>
+          <div class="invalid-feedback">Enter description</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Image URL</label>
+          <input type="url" id="image" name="listing[image]" placeholder="Image URL" class="form-control" required>
+          <div class="invalid-feedback">Enter image URL</div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="Number" id="price" name="listing[price]" placeholder="Price" class="form-control" required>
+            <div class="invalid-feedback">Enter price in number</div>
+          </div>
+
+          <div class="col-md-8 mb-3">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" id="country" name="listing[country]" placeholder="Country" class="form-control" required>
+            <div class="invalid-feedback">Enter country</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input type="text" id="location" name="listing[location]" placeholder="Location" class="form-control" required>
+          <div class="invalid-feedback">Enter location</div>
+        </div>
+
+        <button class="btn btn-dark add-btn mb-2" type="submit">ADD</button>
+      </form>
+    </div>
+  </div>
+</body>
+
+<script>
+  // Bootstrap validation script
+  (() => {
+    'use strict'
+
+    const forms = document.querySelectorAll('.needs-validation')
+
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>

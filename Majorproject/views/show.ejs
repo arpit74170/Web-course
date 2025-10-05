@@ -1,0 +1,121 @@
+<!--  <% layout("/layouts/boilerplate")%>
+<body>
+
+
+
+   <div class="row">
+      <div class="cols-8 offset-3">
+<div class="card" style="width: 18rem;">
+  <img src="<%=listings.image.url %>" class="card-img-top show-img mt-4" alt="Image">
+  
+</div>
+  
+  <div class="card-body">
+    <p class="card-text">
+
+      <b> <%=listings.title%> </b>
+        <li><%=listings.title%></li> 
+       <li><%=listings.description%></li> 
+       <li> <%=listings.country%> </li>
+       <li>&#8377; <%=listings.price%> </li>
+    </p>
+  </div>
+  <div class="d-flex gap-2 mt-3 mb-3">
+  
+   <a href="/listings/<%=listings._id%>/edit" class="btn btn-dark"> edit</a>
+     <button class="btn btn-dark">Edit</button> -->
+<!-- 
+
+  <form method="POST" action="/listings/<%=listings._id%>?_method=DELETE">
+    <button class="btn btn-danger mb-3">Delete</button>
+  </form>
+</div>
+<hr>
+<div class="col-8 offset-3  mb-3 ">
+<h4>Leave a Review</h4>
+<form >
+  <div class="mb-3 mt-3">
+    <label for="rating" class="form-label">Rating</label>
+    <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-label">
+  </div>
+  <div class="mb-3 mt-3">
+    <label for="comment">Comment</label>
+    <textarea name="review[comment]" id="comment" cols="20" row="5" class="form-control"></textarea>
+ 
+  </div>
+<button class="btn btn-outline-dark" >submit</button>
+</form>
+</div>
+   </div>
+   </div>
+
+</body> -->
+  
+
+<% layout("/layouts/boilerplate") %>
+
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <!-- Listing Card -->
+        <div class="card mb-4">
+          <img src="<%= listings.image.url %>" class="card-img-top show-img" alt="Listing Image">
+          <div class="card-body">
+            <h3 class="card-title mb-3"><%= listings.title %></h3>
+            <ul class="list-unstyled mb-3">
+              <li><strong>Description:</strong> <%= listings.description %></li>
+              <li><strong>Country:</strong> <%= listings.country %></li>
+              <li><strong>Price:</strong> &#8377; <%= listings.price %></li>
+            </ul>
+
+            <!-- Edit & Delete Buttons -->
+            <div class="d-flex gap-2">
+              <a href="/listings/<%= listings._id %>/edit" class="btn btn-dark">Edit</a>
+
+              <form method="POST" action="/listings/<%= listings._id %>?_method=DELETE" onsubmit="return confirm('Are you sure you want to delete this listing?');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="card">
+          <div class="card-body">
+            <h4 class="mb-4">Leave a Review</h4>
+            <form method="POST" action="/listings/<%= listings._id %>/reviews">
+              <div class="mb-3">
+                <label for="rating" class="form-label">Rating</label>
+                <input
+                  type="range"
+                  min="1"
+                  max="5"
+                  id="rating"
+                  name="review[rating]"
+                  class="form-range"
+                  step="1"
+                  required
+                >
+              </div>
+              <div class="mb-3">
+                <label for="comment" class="form-label">Comment</label>
+                <textarea
+                  name="review[comment]"
+                  id="comment"
+                  rows="4"
+                  class="form-control"
+                  placeholder="Write your review here..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-outline-dark">Submit</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>

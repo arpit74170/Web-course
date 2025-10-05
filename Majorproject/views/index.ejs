@@ -1,0 +1,32 @@
+<% layout("/layouts/boilerplate")%>
+<body>
+    <!-- <form method="new" action="/listing/new"  >
+    </form> -->
+<div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+ <% for(let listings of allListings){ %>
+    <a class="listing-link" href="/listings/<%=listings.id%>">
+
+<div class="card col" style=" height:100%;">
+  <img src="<%=listings.image.url %>" class="card-img-top" alt="listing_image">
+  <div class="card-img-overlay"> </div>
+  <div class="card-body ">
+    <!-- <h5 class="card-title">Card title</h5> -->
+    <p class="card-text "><b><%=listings.title%> </b>
+    </br>
+<%= Number(listings.price).toLocaleString("en-IN") %> / night
+
+
+    </p>
+    <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+  </div>
+</div>
+<%}%>
+
+
+</div>
+    
+    </a>
+
+
+   
+</body>
